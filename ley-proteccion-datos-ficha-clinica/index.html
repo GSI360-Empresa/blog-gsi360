@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datos de tus pacientes y fichas clínicas: encuesta de 3 minutos | GSI 360</title>
+<meta name="description" content="Estamos investigando cómo profesionales de la salud y rehabilitación gestionan fichas clínicas y datos sensibles frente a las leyes 20.584 y 21.719. Encuesta anónima de 3 minutos.">
+<link rel="canonical" href="https://blog.gsi360.cl/ley-proteccion-datos-ficha-clinica">
+<meta property="og:type" content="article">
+<meta property="og:title" content="¿Cómo cuidas los datos de tus pacientes?">
+<meta property="og:description" content="Encuesta anónima de 3 minutos para profesionales de la salud y rehabilitación sobre fichas clínicas y protección de datos.">
+<meta property="og:url" content="https://blog.gsi360.cl/ley-proteccion-datos-ficha-clinica">
+<meta property="og:locale" content="es_CL">
+
+<style>
+  /* ====== Colores del logo de GSI 360 ====== */
+  :root {
+    --color-primario: #115392;      /* azul del logo: títulos, botón, bloque de encuesta */
+    --color-acento: #88C4FE;        /* celeste del logo: detalles y bordes */
+    --color-acento-oscuro: #0d4274; /* hover del botón (tono más oscuro del azul) */
+    --color-suave: #eef6ff;         /* fondo suave (tono muy claro del celeste) */
+    --color-texto: #1b2a38;
+    --color-texto-suave: #4a5a6a;
+    --color-borde: #d6e6f7;
+    --color-fondo: #ffffff;
+
+    --fuente-titulo: Georgia, "Times New Roman", serif;
+    --fuente-texto: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-texto);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--color-primario); }
+  a:focus-visible, .boton:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 3px;
+  }
+
+  .contenedor { width: min(100% - 2.5rem, 44rem); margin-inline: auto; }
+
+  /* Cabecera */
+  .cabecera { border-bottom: 1px solid var(--color-borde); background: #fff; }
+  .cabecera .contenedor {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-block: 1rem; width: min(100% - 2.5rem, 62rem);
+  }
+  .marca { display: inline-flex; align-items: center; text-decoration: none; }
+  .marca img { height: 48px; width: auto; display: block; }
+  .marca-texto {
+    font-family: var(--fuente-titulo); font-weight: 700; font-size: 1.4rem;
+    color: var(--color-primario); letter-spacing: .01em;
+  }
+  .cabecera a.volver { font-size: .95rem; color: var(--color-texto-suave); text-decoration: none; }
+  .cabecera a.volver:hover { text-decoration: underline; }
+
+  /* Portada */
+  .portada { padding: 3.5rem 0 2.5rem; }
+  .portada h1 {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(2.1rem, 6vw, 3.25rem);
+    line-height: 1.12;
+    margin: 0 0 1.25rem;
+    color: var(--color-primario);
+    letter-spacing: -0.01em;
+  }
+  .bajada { font-size: 1.2rem; color: var(--color-texto-suave); margin: 0 0 1.75rem; max-width: 38rem; }
+
+  .boton {
+    display: inline-block;
+    background: var(--color-primario);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    padding: .95rem 1.75rem;
+    border-radius: 999px;
+    transition: background-color .15s ease;
+  }
+  .boton:hover { background: var(--color-acento-oscuro); }
+  .nota-boton { display: block; margin-top: .75rem; font-size: .95rem; color: var(--color-texto-suave); }
+
+  /* Cuerpo */
+  article h2 {
+    font-family: var(--fuente-titulo);
+    font-size: 1.65rem; line-height: 1.25;
+    color: var(--color-primario);
+    margin: 2.75rem 0 .75rem;
+  }
+  article p { margin: 0 0 1.1rem; max-width: 40rem; }
+  article ul { padding-left: 1.2rem; margin: 0 0 1.1rem; max-width: 40rem; }
+  article li { margin-bottom: .5rem; }
+
+  .tres {
+    display: grid; gap: 1rem; margin: 1.5rem 0 0;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+  .tres div {
+    background: var(--color-suave);
+    border-left: 4px solid var(--color-acento);
+    padding: 1rem 1.1rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .tres strong { display: block; color: var(--color-primario); margin-bottom: .25rem; }
+  .tres span { font-size: .97rem; color: var(--color-texto-suave); }
+
+  /* Bloque de encuesta */
+  .encuesta {
+    margin: 3.5rem 0 0;
+    background: var(--color-primario);
+    color: #fff;
+    padding: 2.5rem 0 2.75rem;
+  }
+  .encuesta h2 {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.6rem, 4.5vw, 2.1rem);
+    line-height: 1.2; margin: 0 0 .75rem; color: #fff;
+  }
+  .encuesta p { margin: 0 0 1.5rem; max-width: 36rem; color: #e3f0fd; }
+  .encuesta .boton { background: #fff; color: var(--color-primario); }
+  .encuesta .boton:hover { background: var(--color-suave); }
+  .encuesta .boton:focus-visible { outline-color: var(--color-acento); }
+  .encuesta .nota-boton { color: var(--color-acento); }
+
+  /* Pie */
+  .aviso { font-size: .92rem; color: var(--color-texto-suave); border-top: 1px solid var(--color-borde); margin-top: 3rem; padding-top: 1.25rem; }
+  footer { padding: 2rem 0 3rem; font-size: .95rem; color: var(--color-texto-suave); }
+  footer a { color: var(--color-texto-suave); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .boton { transition: none; }
+  }
+
+  /* ====== Imágenes y ajustes visuales ====== */
+  .portada {
+    background:
+      radial-gradient(circle at 85% 20%, #dcecff 0, rgba(220,236,255,0) 45%),
+      linear-gradient(180deg, var(--color-suave) 0%, #ffffff 100%);
+    padding: 3rem 0 3.5rem;
+  }
+  .portada .contenedor { width: min(100% - 2.5rem, 62rem); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 2.5rem; align-items: center; }
+  .hero-imagen { display: flex; justify-content: center; }
+  .ilustracion { width: 100%; max-width: 30rem; height: auto; display: block; }
+  .portada .bajada { max-width: 34rem; }
+
+  .tres .tarjeta {
+    background: #fff;
+    border: 1px solid var(--color-borde);
+    border-left: 1px solid var(--color-borde);
+    border-top: 4px solid var(--color-acento);
+    border-radius: 14px;
+    padding: 1.4rem 1.25rem 1.3rem;
+  }
+  .tres .tarjeta svg { display: block; margin-bottom: .9rem; }
+  .tres .tarjeta strong { font-family: var(--fuente-titulo); font-size: 1.2rem; }
+
+  .encuesta { position: relative; overflow: hidden; }
+  .encuesta .contenedor { position: relative; z-index: 1; }
+  .encuesta .anillo {
+    position: absolute; right: min(-3rem, calc(50% - 41rem)); top: 50%;
+    width: 22rem; height: 22rem; transform: translateY(-50%); opacity: .4; pointer-events: none;
+  }
+
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .hero-imagen { order: -1; }
+    .ilustracion { max-width: 19rem; }
+    .portada { padding: 1.5rem 0 2.5rem; }
+    .encuesta .anillo { opacity: .25; right: -8rem; }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="https://www.gsi360.cl" aria-label="GSI 360, ir al sitio principal">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiID8+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDA0IiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwNCAzMDAiPjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNMTk4LjU1NiAwTDIxOS4zNjQgMEwyMTkuNjA0IDAuMDcxNDk1M0MyMjAuODM3IDAuNDI2ODg4IDIyMi4xMDIgMC41MzI2OTMgMjIzLjM3NSAwLjY1MjUyQzIzMi4xMTkgMS40NzU4OCAyNDAuMTkyIDMuMjQ0NjggMjQ4LjY3MiA1LjQzODI5QzI3MS43NDEgMTEuNjUxNyAyOTIuOTU0IDIzLjM3NzQgMzEwLjQ4NiAzOS42MDYzQzMxMi4wMzQgNDEuMDIyOSAzMTQuNDMyIDQyLjk1MDMgMzE1Ljc1NCA0NC40MDA5QzMxOS4wMTMgNDcuOTc3OSAzMjIuMzIgNTEuNzM3NSAzMjUuNDcyIDU1LjQxNDJDMzI3LjExOSA1Ny4zMzQ5IDMyOC44OTIgNjAuMzI3NyAzMzAuNjEgNjIuMDIxQzMzMi45MTQgNjIuOTg0MiAzMzUuNDYyIDYzLjU3NDggMzM3LjY5IDY0LjYwNDJDMzUwLjU1MiA3MC41NDg4IDM1NS4zOTggODQuMjQ1MiAzNDkuMTU3IDk2LjgxNDNDMzUwLjA3NCA5OC41Mzc3IDM1Mi4xNTYgMTA0LjQ5NyAzNTIuNTI2IDEwNi40OUMzNTcuMjI3IDEwNC40NjMgMzU5LjgyMSAxMDQuMTg2IDM2NC43OTcgMTAzLjg5OEMzODEuMjg2IDEwMi45NDEgMzkyLjY0NCAxMTAuMTM2IDM5OS4yMiAxMjUuNTUyQzQwMS4yODkgMTMwLjQyIDQwMi41NjQgMTM1LjU4OSA0MDIuOTk2IDE0MC44NjFDNDAzLjEzNSAxNDIuMzg4IDQwMy41OTggMTQ4LjI1NiA0MDQgMTQ5LjYzOUw0MDQgMTU1LjQ0NEw0MDMuOTQyIDE1NS42OTNDNDAzLjI1NSAxNTguNzE0IDQwMy4yMjMgMTYzLjc4MiA0MDIuNzQ3IDE2Ni45OTNDNDAxLjA5IDE3OC4xODEgMzk2LjU4MSAxOTAuMjM3IDM4Ni42MzUgMTk2LjU1OEMzNzguMTA4IDIwMS45NzggMzY4LjU1NCAyMDMuMjgyIDM1OC43ODIgMjAxLjEzNkMzNTYuMTEyIDIwMC41MzMgMzUzLjUwOCAxOTkuNjY1IDM1MS4wMTEgMTk4LjU0M0MzNDEuMzE2IDIyNy4xOTYgMzIzLjA4MSAyNTIuMTk1IDI5OC43NTcgMjcwLjE3OEMyODAuNDkxIDI4My44OTMgMjYwLjU0MiAyOTIuNDQ4IDIzOC4xODIgMjk3LjA2NUMyMzUuNjg2IDI5Ny41NzkgMjMzLjE3NiAyOTguMDE2IDIzMC42NTQgMjk4LjM3NkMyMjguNDMgMjk4LjY3NCAyMTkuNzAyIDI5OS4yNDQgMjE4LjQ1IDMwMEwxOTkuMzcyIDMwMEMxOTYuMzg5IDI5OS4xMTEgMTkwLjY2OCAyOTguNzM2IDE4Ny4yNDkgMjk4LjI2M0MxNjIuNDggMjk0Ljc0NSAxMzkuMDEzIDI4NC45ODYgMTE5LjA1MyAyNjkuOTAzQzExNi43NTYgMjY4LjEzNSAxMTIuNDc1IDI2NS4zOTIgMTEwLjg3NiAyNjMuMjc4QzEwMS45MTUgMjY1LjkzMiA5My4yMjEzIDI2NS40NyA4NS4zMzg0IDI2MC4wODhDODAuMDk1MyAyNTYuNDUgNzYuNTExIDI1MC44NzkgNzUuMzcyOSAyNDQuNTk5Qzc0LjEyMjYgMjM3LjgyOSA3Ni40MjYzIDIzMS45ODUgODAuMTcwNCAyMjYuNTA3Qzc2LjMwMTYgMjIxLjUyNyA2OC4yNTExIDIwMy44MTggNjYuNzk5NCAxOTcuNjI3QzM4LjY4MTcgMjA5LjIwNSA3LjIzMjc1IDE5Ny41NTQgMS4yNzI2NiAxNjUuOTUxQzAuOTk0MTk3IDE2NC40NzQgMC43NzM1NDggMTYxLjg3IDAgMTYwLjcxNEwwIDE0NC43MjNDMC42MDk5MDMgMTQzLjcwNSAxLjI5ODU4IDEzOC40OTQgMS43Mzg2MiAxMzYuODA5QzUuNDIyMzYgMTIyLjcwMiAxMy45NDU2IDExMS42NTggMjguMTE2NCAxMDYuNjdDNDAuMDcyOCAxMDIuMzkgNTMuMjQyIDEwMy4wNTIgNjQuNzA4OCAxMDguNTFDNjQuODc3OSAxMDcuMDgyIDY2LjExMjcgMTAzLjkxNyA2Ni42MDY3IDEwMi40NjZDNjkuMjU3MyA5NC42Nzg1IDczLjE3MjQgODUuNjc4IDc3LjExNzcgNzguNDQwMkM3OS4wMTE5IDc0Ljk2NTEgODMuNDYzMSA2Ny40ODk1IDg1Ljc0NzcgNjQuMjY3NEMxMDAuOTk3IDQyLjQ0MzEgMTIxLjc4NyAyNS4wNzY3IDE0NS45NzcgMTMuOTU1NkMxNTIuNDIyIDEwLjk1ODMgMTU5LjAyNyA4LjI2NDk1IDE2NS44ODUgNi4zNDc0NkMxNzIuMzQgNC40ODk5OCAxNzguODk3IDMuMDA5MjEgMTg1LjUyMyAxLjkxMjY1QzE4Ny42IDEuNTg4MzggMTk2Ljg5NSAwLjQ3NTgwMSAxOTguMzI3IDAuMDY3NTc3NkwxOTguNTU2IDBaTTM3MC41NiAxOTYuODk4QzM5Ny43OTggMTk0LjE1MyAzOTkuOTEzIDE2NC4zMDYgMzk4LjE5OSAxNDIuNjY1QzM5Ni42NTEgMTIzLjEzNiAzODUuNTM0IDEwNi44MjYgMzY0LjE2OSAxMDguODVDMzM4Ljc2OCAxMTEuNDA4IDMzNS4yNDkgMTM1LjkwMiAzMzUuNzQzIDE1Ni45OTZDMzM2LjI0NSAxNzguNDY0IDM0NS4zMTcgMTk5LjY0MiAzNzAuNTYgMTk2Ljg5OFpNNDEuMDAwMiAxNDMuODhDNDUuNTMyNSAxNDQuNzI2IDU0LjM3NTkgMTQ0LjA2MSA1OS4zMjYgMTQ0LjI3OEw1OS4wNzAyIDE0Mi43MDJDNTguMTE4NCAxNDIuNjM0IDU2LjY4NDMgMTQyLjY1MSA1NS45NTA1IDE0Mi4xNjFDNTMuMDE5MiAxMzguMjg5IDU0LjU4MjcgMTMyLjU4NCA0Ni42NDI4IDEzMS41NDhDMzYuMzk3OCAxMzAuMjEyIDMwLjI1OTYgMTM3LjI2OCAyOS4zODcyIDE0Ni44OTVDMjguNzI3NyAxNTQuMTczIDI4LjQ2ODggMTYyLjk1NiAzMi45NTQ3IDE2OS4xNzJDMzUuMzY1NiAxNzIuNTEzIDM4LjQ0NjEgMTczLjQ5NCA0Mi4zNTExIDE3My45NjZDNDYuMDk4MyAxNzQuMzc3IDUxLjcwNjQgMTc0LjczIDU1LjA3MTkgMTcyLjY1NkM1NS45MyAxNzIuMTI3IDU2LjIwMjEgMTcwLjY4MiA1NS42NzQ5IDE2OS44MDRDNTQuMzA3NCAxNjkuMzc0IDQyLjgwMjIgMTY5LjcwMSA0MS4wMjM5IDE2OS45OTNDNDAuOTExNCAxNjEuMjg5IDQwLjkwMzUgMTUyLjU4NCA0MS4wMDAyIDE0My44OFoiLz48cGF0aCBmaWxsPSIjODhDNEZFIiBkPSJNMTk4LjU1NiAwTDIxOS4zNjQgMEwyMTkuNjA0IDAuMDcxNDk1M0MyMjAuODM3IDAuNDI2ODg4IDIyMi4xMDIgMC41MzI2OTMgMjIzLjM3NSAwLjY1MjUyQzIzMi4xMTkgMS40NzU4OCAyNDAuMTkyIDMuMjQ0NjggMjQ4LjY3MiA1LjQzODI5QzI3MS43NDEgMTEuNjUxNyAyOTIuOTU0IDIzLjM3NzQgMzEwLjQ4NiAzOS42MDYzQzMxMi4wMzQgNDEuMDIyOSAzMTQuNDMyIDQyLjk1MDMgMzE1Ljc1NCA0NC40MDA5QzMxOS4wMTMgNDcuOTc3OSAzMjIuMzIgNTEuNzM3NSAzMjUuNDcyIDU1LjQxNDJDMzI3LjExOSA1Ny4zMzQ5IDMyOC44OTIgNjAuMzI3NyAzMzAuNjEgNjIuMDIxTDMzMC40MDQgNjIuMDYzMUMzMjkuMzY2IDYyLjI2NDIgMzI4LjQ0IDYyLjE5ODIgMzI3LjM5OSA2Mi4xNzY0QzMyMC42NjEgNjIuMDM1NyAzMTQuODM4IDYzLjQ1MiAzMDkuMzU4IDY3LjUxODhDMzA1Ljk3MiA2Mi45MTMxIDI5OS44MjYgNTYuOTczNiAyOTUuNTM1IDUzLjIyMzRDMjc2LjY4MSAzNi40NTc4IDI1My40MTUgMjUuNDQ5MiAyMjguNDk1IDIxLjUwMjNDMjAwLjg5MiAxNy4zNjU3IDE3Mi42ODkgMjIuMjA1OCAxNDguMDQ1IDM1LjMwOTRDMTQxLjU1MSAzOC43OTI4IDEzNi4wMTcgNDIuNjE5MyAxMzAuMDg5IDQ2Ljk3ODlDMTEwLjExMyA2MS45NjEyIDk1LjAzMDcgODIuNTM0MyA4Ni43NTMxIDEwNi4wOTNDODUuNjIwOCAxMDkuMzQ0IDg0LjQ1NTggMTEyLjc4IDgzLjU2MTMgMTE2LjA5NkM4Mi41MDkxIDExOS45OTUgODEuNzcwMiAxMjQuMzAxIDgwLjU3NyAxMjguMTM0Qzc4LjkxMyAxMjAuMjAyIDcxLjk0OSAxMTIuMDI5IDY0LjcwODggMTA4LjUxQzY0Ljg3NzkgMTA3LjA4MiA2Ni4xMTI3IDEwMy45MTcgNjYuNjA2NyAxMDIuNDY2QzY5LjI1NzMgOTQuNjc4NSA3My4xNzI0IDg1LjY3OCA3Ny4xMTc3IDc4LjQ0MDJDNzkuMDExOSA3NC45NjUxIDgzLjQ2MzEgNjcuNDg5NSA4NS43NDc3IDY0LjI2NzRDMTAwLjk5NyA0Mi40NDMxIDEyMS43ODcgMjUuMDc2NyAxNDUuOTc3IDEzLjk1NTZDMTUyLjQyMiAxMC45NTgzIDE1OS4wMjcgOC4yNjQ5NSAxNjUuODg1IDYuMzQ3NDZDMTcyLjM0IDQuNDg5OTggMTc4Ljg5NyAzLjAwOTIxIDE4NS41MjMgMS45MTI2NUMxODcuNiAxLjU4ODM4IDE5Ni44OTUgMC40NzU4MDEgMTk4LjMyNyAwLjA2NzU3NzZMMTk4LjU1NiAwWiIvPjxwYXRoIGZpbGw9IiM4OEM0RkUiIGQ9Ik0zMzUuMjUzIDE4MC43OTJDMzM4LjQxMyAxODguNjE3IDM0My4zMTEgMTk0LjgxNCAzNTEuMDExIDE5OC41NDNDMzQxLjMxNiAyMjcuMTk2IDMyMy4wODEgMjUyLjE5NSAyOTguNzU3IDI3MC4xNzhDMjgwLjQ5MSAyODMuODkzIDI2MC41NDIgMjkyLjQ0OCAyMzguMTgyIDI5Ny4wNjVDMjM1LjY4NiAyOTcuNTc5IDIzMy4xNzYgMjk4LjAxNiAyMzAuNjU0IDI5OC4zNzZDMjI4LjQzIDI5OC42NzQgMjE5LjcwMiAyOTkuMjQ0IDIxOC40NSAzMDBMMTk5LjM3MiAzMDBDMTk2LjM4OSAyOTkuMTExIDE5MC42NjggMjk4LjczNiAxODcuMjQ5IDI5OC4yNjNDMTYyLjQ4IDI5NC43NDUgMTM5LjAxMyAyODQuOTg2IDExOS4wNTMgMjY5LjkwM0MxMTYuNzU2IDI2OC4xMzUgMTEyLjQ3NSAyNjUuMzkyIDExMC44NzYgMjYzLjI3OEMxMTcuODc2IDI2MC4yMTkgMTIyLjE2MyAyNTYuMiAxMjUuNDMzIDI0OS4yODRDMTI3LjMxIDI1MS4zMjUgMTMxLjM4NyAyNTQuMjUxIDEzMy42NzUgMjU1Ljg2MUMxNDYuNzMyIDI2NS4xMTcgMTYxLjM4OSAyNzEuODc3IDE3Ni45MDUgMjc1LjgwMUMyMTAuOTc5IDI4NC40MjUgMjQ3LjA5IDI3OC45NzEgMjc3LjA5NyAyNjAuNjY5QzMwNS45ODYgMjQzLjI5IDMyNy4xNSAyMTMuMzk4IDMzNS4yNTMgMTgwLjc5MloiLz48cGF0aCBmaWxsPSIjODhDNEZFIiBkPSJNODMuNDQ0NiAxODcuNzk3QzgzLjQ2ODIgMTg2Ljg5MyA4My4zODkgMTg1Ljk5NSA4My45MDA0IDE4NS4yNjNDODcuMTQ0MyAxOTYuNTAxIDkxLjg3MjUgMjA3LjI1NyA5Ny45NTk5IDIxNy4yNDVDOTAuNjY1OCAyMTcuOTkyIDg1LjEwNjcgMjIxLjIzMyA4MC4xNzA0IDIyNi41MDdDNzYuMzAxNiAyMjEuNTI3IDY4LjI1MTEgMjAzLjgxOCA2Ni43OTk0IDE5Ny42MjdDNzAuNzQgMTk2LjQyOSA4MC4zMzEzIDE5MC42MDkgODMuNDQ0NiAxODcuNzk3WiIvPjxwYXRoIGZpbGw9IiM4OEM0RkUiIGQ9Ik0zNDkuMTU3IDk2LjgxNDNDMzUwLjA3NCA5OC41Mzc3IDM1Mi4xNTYgMTA0LjQ5NyAzNTIuNTI2IDEwNi40OUMzNDQuNTYgMTEwLjUzNSAzNDAuMDk3IDExNS4wOTUgMzM2LjE5MiAxMjMuMDk5QzMzNC44NjEgMTE4LjMzIDMzNC4xMzIgMTEzLjgwMSAzMzIuMTU0IDEwOS4yMjVDMzMyLjgwNSAxMDkuMDk4IDMzMy40MDMgMTA4LjkzOCAzMzQuMDQxIDEwOC43NTRDMzQwLjQ3NyAxMDYuOTYyIDM0NS45MjMgMTAyLjY2IDM0OS4xNTcgOTYuODE0M1oiLz48cGF0aCBmaWxsPSIjQjhEOEY4IiBkPSJNODMuMzI2MyAxODEuNTY2QzgzLjU3NjkgMTgyLjcyNCA4My43MzM3IDE4NC4wNzcgODMuOTAwNCAxODUuMjYzQzgzLjM4OSAxODUuOTk1IDgzLjQ2ODIgMTg2Ljg5MyA4My40NDQ2IDE4Ny43OTdDODMuMDA4IDE4Ni4wNSA4My4yMTg1IDE4My4zODcgODMuMzI2MyAxODEuNTY2WiIvPjxwYXRoIGZpbGw9IiMxMTUzOTIiIGQ9Ik0zNjQuMTY5IDEwOC44NUMzODUuNTM0IDEwNi44MjYgMzk2LjY1MSAxMjMuMTM2IDM5OC4xOTkgMTQyLjY2NUMzOTkuOTEzIDE2NC4zMDYgMzk3Ljc5OCAxOTQuMTUzIDM3MC41NiAxOTYuODk4QzM0NS4zMTcgMTk5LjY0MiAzMzYuMjQ1IDE3OC40NjQgMzM1Ljc0MyAxNTYuOTk2QzMzNS4yNDkgMTM1LjkwMiAzMzguNzY4IDExMS40MDggMzY0LjE2OSAxMDguODVaTTM2Ny40MjEgMTc1LjM4N0MzNjkuMTMxIDE3NC45NjIgMzcwLjYwOCAxNzQuNzY0IDM3MS41MDUgMTczLjAzMUMzNzQuODQ2IDE2Ni41NzIgMzc0Ljk3IDE1OC4yOCAzNzQuODM1IDE1MS4xMjVDMzc0LjcyNyAxNDUuMzQzIDM3NC44NjggMTMwLjU3MyAzNjYuNzAxIDEzMC4yNDZDMzY0Ljg1NyAxMzAuNzUgMzYzLjA5NCAxMzEuNjY2IDM2Mi4yOTYgMTMzLjU4MkMzNTguMDI0IDE0My44MzQgMzU4LjkgMTU4LjAzNSAzNjAuOSAxNjguNzYxQzM2MS43MTYgMTczLjEzNiAzNjMuMjg4IDE3NC44MDEgMzY3LjQyMSAxNzUuMzg3WiIvPjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNMzY2LjEyMSAxMjUuNTMxQzM2OC41NDUgMTI1LjMyNiAzNzAuOTY3IDEyNS45NDcgMzcyLjk5MyAxMjcuMjkzQzM4MC4zOTEgMTMyLjMwMiAzODAuMzQ3IDE0OC42ODIgMzgwLjAwOSAxNTYuNzkyQzM3OS42NTQgMTY1LjM0OCAzNzguOTkyIDE3OC4zNTQgMzY4LjU4NCAxODAuMjQ2QzM1My4zNzUgMTgxLjU2NiAzNTQuMjg3IDE1OS45MzkgMzU0LjI0MSAxNDkuODU1QzM1NC4yMTMgMTQzLjY3IDM1NS4wMTEgMTM2LjE5NyAzNTguMDEgMTMwLjcyQzM1OS42OSAxMjcuNjUzIDM2Mi44NyAxMjYuMjc2IDM2Ni4xMjEgMTI1LjUzMVpNMzY3LjQyMSAxNzUuMzg3QzM2OS4xMzEgMTc0Ljk2MiAzNzAuNjA4IDE3NC43NjQgMzcxLjUwNSAxNzMuMDMxQzM3NC44NDYgMTY2LjU3MiAzNzQuOTcgMTU4LjI4IDM3NC44MzUgMTUxLjEyNUMzNzQuNzI3IDE0NS4zNDMgMzc0Ljg2OCAxMzAuNTczIDM2Ni43MDEgMTMwLjI0NkMzNjQuODU3IDEzMC43NSAzNjMuMDk0IDEzMS42NjYgMzYyLjI5NiAxMzMuNTgyQzM1OC4wMjQgMTQzLjgzNCAzNTguOSAxNTguMDM1IDM2MC45IDE2OC43NjFDMzYxLjcxNiAxNzMuMTM2IDM2My4yODggMTc0LjgwMSAzNjcuNDIxIDE3NS4zODdaIi8+PHBhdGggZmlsbD0iIzExNTM5MiIgZD0iTTQwLjYyODkgMTA5LjFDNDkuNjk1MyAxMDcuODcgNjAuOTgyNSAxMTAuODQ1IDY3Ljg4NjQgMTE2LjkyM0M3NC4yMzE1IDEyMi41MDkgNzYuNzMwMyAxMjkuMDE0IDc3LjMyIDEzNy4yODVMNTkuNTcxMyAxMzcuMzdDNTcuNjc0OSAxMzIuNTc2IDU0LjcyNjQgMTI4LjIxMSA0OS40ODIxIDEyNy4wMDFDMzguMDgwMSAxMjQuMzYxIDI3LjY1MzEgMTMwLjg1OSAyNS4wNzQ0IDE0Mi4zNTRDMjIuMzExNSAxNTQuNjcxIDIzLjMwMzMgMTc1LjAyMiAzOC41NDE1IDE3OC41NDZDNDYuNzY5NSAxODAuNDQ4IDUzLjgzMDQgMTc5LjMyNyA2MS4wMjU1IDE3NS4wNDFMNjAuOTY2OCAxNjQuNjA5QzU1Ljk4OSAxNjQuNjYzIDUxLjAxMDcgMTY0LjY3NCA0Ni4wMzI2IDE2NC42NEM0Ni4xOSAxNTkuNzkgNDYuMDU0MiAxNTQuMjI3IDQ2LjA1MTcgMTQ5LjMyMkw1MS45Mzc1IDE0OS4zMzZDNjAuNTA0NSAxNDkuMzA2IDY5Ljk1MTEgMTQ5LjY2OSA3OC40MzIgMTQ5LjM0MUM3OC4xNDE0IDE2MC44MjggNzguMjk1NyAxNzQuMDA5IDc4LjQ0MTYgMTg1LjU0M0M3Ni42MjEyIDE4Ni40OTIgNzQuMjYxNiAxODguMjM4IDcyLjM0NjYgMTg5LjMwNkM2NC45NzI4IDE5My42NTIgNTkuMTM4IDE5NS44NzEgNTAuNzQwMiAxOTYuNzc1QzI1LjMzNjUgMTk5LjUxMSA3LjQwOTI1IDE4NC4wOTQgNS4yMjMxOCAxNTguNzIzQzMuMDczNTQgMTMzLjc3NCAxMy4zMDcgMTExLjMwMyA0MC42Mjg5IDEwOS4xWiIvPjxwYXRoIGZpbGw9IiMxMTUzOTIiIGQ9Ik0zMTQuMDUxIDExMC40MTZDMzE0LjIzMyAxMTAuNDA2IDMxNC4xMTQgMTEwLjM5NSAzMTQuMzcyIDExMC41NzhDMzEyLjg3OCAxMTIuMTQ0IDMwOC41NjkgMTE1LjQyOCAzMDYuNTExIDExNy4zOTJDMjk2LjMyMiAxMjcuMTE2IDI4NS44OTUgMTM3LjcwNCAyODMuNTIyIDE1Mi4wOTNDMjg1LjcwNyAxNDguMzQ5IDI4Ni40NTcgMTQ1LjgwMiAyODkuNzU0IDE0Mi41OTZDMjkzLjY5OSAxMzguNjUxIDI5OC41NzEgMTM3LjcwOCAzMDMuOTIzIDEzNy43OTlDMzIwLjIzNyAxMzguMDc2IDMyNi45MjQgMTUyLjQ4MiAzMjYuMTY1IDE2Ni45MzJDMzI1LjY2NCAxNzYuNDc3IDMyMi41NCAxODMuMjgyIDMxNS41OCAxODkuNzI2QzMxNS4wNjIgMTkwLjE3MiAzMTQuNTI3IDE5MC41OTYgMzEzLjk3NiAxOTAuOTk4QzMwNy4xNCAxOTYuMDg3IDI5OS44MTggMTk3LjkzOCAyOTEuNDggMTk2LjY4NkMyNjkuNzE3IDE5My40MTggMjYzLjI0NSAxNzEuMzgyIDI2Ni4zNDggMTUyLjI2NUMyNjguNzQzIDEzNy41MTYgMjc4Ljc0NyAxMTkuMjA1IDI5MC43ODUgMTEwLjQ4MkMyOTguNDI2IDExMC40ODUgMzA2LjQ0MiAxMTAuNTk5IDMxNC4wNTEgMTEwLjQxNloiLz48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTI5NS44MjMgMTUxLjEwN0MzMTEuMDUgMTQ5LjY1MiAzMTIuMTczIDE3NC44NTYgMzAwLjgzNCAxNzkuOTI3QzI5OS4xNTUgMTgwLjY3OCAyOTcuNzI5IDE4MC43OTMgMjk1LjkyOCAxODFDMjk1LjE3OCAxODAuOTUgMjk0LjQzMiAxODAuODY5IDI5My42ODkgMTgwLjc1OUMyODMuMjczIDE3OS4xOTMgMjgxLjk1NyAxNjQuNTY1IDI4My4zNDggMTU2LjI5NEMyODcuMDM5IDE1Mi4yMiAyOTAuNjcyIDE1MS40MzkgMjk1LjgyMyAxNTEuMTA3WiIvPjxwYXRoIGZpbGw9IiMxMTUzOTIiIGQ9Ik0xMTguMzQ4IDEwOS4xMDJDMTI1Ljk0NyAxMDguMjkzIDEzNS44MSAxMTAuMjIxIDE0MS42NzMgMTE1LjM2NUMxNDcuMjk2IDEyMC4yOTggMTQ5LjU3OSAxMjcuNzQ2IDE1MC4wOCAxMzQuOTg5QzE0NC4yNDcgMTM1LjAyNSAxMzguNDE0IDEzNS4wMyAxMzIuNTgxIDEzNS4wMDVDMTMxLjUwOSAxMjUuNTkgMTI0Ljc1NyAxMjMuNTMyIDExNi4xNTMgMTI1LjAzMUMxMTIuNDIyIDEyNS42ODIgMTA5LjIxNyAxMjcuNTYgMTA4LjkzMiAxMzEuNzNDMTA4LjcxOSAxMzQuNjc5IDEwOS44NzQgMTM3LjU2MiAxMTIuMDYzIDEzOS41NUMxMTQuNjI0IDE0MS44NzEgMTE5LjA1OSAxNDMuNTYxIDEyMi4yNTQgMTQ0Ljc4NkMxMzcuNzA3IDE1MC43NjQgMTU1LjM3OSAxNTMuNyAxNTMuNDEzIDE3NC42NTNDMTUxLjY5NSAxOTIuOTU3IDEzMy4zNjggMTk4LjE3NyAxMTcuNDg5IDE5Ni44NDdDMTA1LjM2OSAxOTUuMzQ3IDkzLjMwNDggMTkxLjc1NyA4OC45NjI0IDE3OC45NUM4Ny42Njk0IDE3NS4xMzcgODcuNjU3MyAxNzEuOTkzIDg3LjU0MDUgMTY4LjAyM0wxMDUuNDMyIDE2OC4wMzJDMTA1Ljc4OCAxNzMuNTUyIDEwNy44NTIgMTc4LjQwNyAxMTMuNzI1IDE4MC4zMDNDMTIwLjQ4NyAxODIuNDI1IDEzNS44MDkgMTgyLjk2MyAxMzUuMTM3IDE3Mi41NTFDMTM0LjY5MyAxNjUuNjcyIDEyNi4xOTQgMTYzLjgxNiAxMjAuOTMxIDE2MS43NThDMTA4LjYzOCAxNTYuOTExIDkyLjU0NDIgMTUxLjgzIDkxLjA1NjIgMTM2LjM4M0M5MC4wNTMzIDEyNS45NyA5My40MTkzIDExNy40MDcgMTAzLjA4NyAxMTIuNTQzQzEwOC4xNjggMTA5Ljk4NiAxMTIuNzIzIDEwOS41NDggMTE4LjM0OCAxMDkuMTAyWiIvPjxwYXRoIGZpbGw9IiMxMTUzOTIiIGQ9Ik0yMjMuNTQ4IDEwOC44NTdDMjI4Ljg1MyAxMDguNDkzIDIzNi4xOTEgMTA5LjI4MSAyNDEuMDYyIDExMS41NTNDMjQ2LjE5MiAxMTMuODk4IDI1MC4xNDUgMTE4LjIzIDI1Mi4wMTMgMTIzLjU1MkMyNTUuMDA2IDEzMS44NTcgMjUzLjE5NSAxNDAuOTE3IDI0Ni41NjcgMTQ2Ljg2M0MyNDMuNjQyIDE0OS40ODcgMjQwLjQgMTUwLjM5OSAyMzYuODA5IDE1MS42NDFDMjQ4IDE1Mi4xOTYgMjU2LjEwNCAxNTkuMDAyIDI1Ni43MzUgMTcwLjYwN0MyNTcuNjc5IDE4Ny45MyAyNDMuMzQ1IDE5Ni41ODcgMjI3LjYzOCAxOTYuOTYxQzIxNS4xMDEgMTk3LjI1OSAyMDEuNzcyIDE5My44ODkgMTk2LjM2NyAxODEuMzkzQzE5NC42MzYgMTc3LjM2MyAxOTQuNzA2IDE3My4zNCAxOTQuNTY1IDE2OS4wMjFMMjAyLjMzMSAxNjkuMDE1TDIxMS40NjQgMTY5LjAyMkMyMTEuNTAxIDE3Mi4zNTggMjExLjg1MyAxNzUuMDk1IDIxNC4yNDQgMTc3LjYxQzIyMC42MzMgMTg0LjMzMyAyMzguNTU3IDE4Mi43NjUgMjM5LjM1NCAxNzEuNjM0QzI0MC4zMTUgMTU4LjIwNCAyMjYuMTU0IDE1OC45OTkgMjE2Ljk4OSAxNTkuMDEyTDIxNy4wMDIgMTQ0LjQ2NUMyMjIuMDk4IDE0NC41MDggMjI4LjgxIDE0NS4xODMgMjMzLjA5OSAxNDIuMDEzQzIzNS4zMSAxNDAuMzIgMjM2LjQwMSAxMzcuOTQ0IDIzNi43MDYgMTM1LjIwNEMyMzcuODc1IDEyNC42OCAyMjUuMSAxMjAuNzk4IDIxNy44MyAxMjYuNTU5QzIxNS4yNDQgMTI4LjYwOSAyMTQuOTI2IDEzMS45NDEgMjE0LjcyMiAxMzUuMDEyTDE5Ny40ODMgMTM1LjAyNUMxOTcuNjE5IDExNy40MjkgMjA2LjQ3MyAxMDkuNjUxIDIyMy41NDggMTA4Ljg1N1oiLz48cGF0aCBmaWxsPSIjMTE1MzkyIiBkPSJNMTY1LjQ4NSAxMTAuNDQ3QzE3MC43NDUgMTEwLjcwNCAxNzguNTc2IDExMC40ODUgMTgzLjk5OCAxMTAuNDlMMTgzLjk5NyAxOTUuOTY4TDE2NS40NzQgMTk1Ljk4N0wxNjUuNDg1IDExMC40NDdaIi8+PHBhdGggZmlsbD0iIzExNTM5MiIgZD0iTTMyNS4xNjEgNjkuMTA0NUMzMzQuNDI4IDY4LjEzMDkgMzQ0LjIyOSA3NS4zMTIzIDM0NC44NCA4NC45MjUxQzM0NS4wODcgODkuMTU1NSAzNDMuNjU5IDkzLjMxMyAzNDAuODYzIDk2LjQ5NzlDMzM3LjE1OSAxMDAuNzA2IDMzMi4yOTEgMTAyLjU1MSAzMjYuODEyIDEwMi44ODVDMzIxLjg2MSAxMDMuMTgxIDMxNi45ODIgMTAxLjU4NCAzMTMuMTY0IDk4LjQxNzdDMzA5LjcyNCA5NS41Mzc5IDMwNy41NDUgOTEuNzEzMyAzMDcuMTkyIDg3LjIxMzhDMzA2Ljg0IDgyLjk5NDUgMzA4LjIxOSA3OC44MTM0IDMxMS4wMSA3NS42MzAzQzMxNC45MTMgNzEuMDk4IDMxOS40MDkgNjkuNTExMiAzMjUuMTYxIDY5LjEwNDVaIi8+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0zMjUuMzYgNzkuMTA2M0MzMzQuMzA2IDc3Ljc3NjEgMzQwLjU4MSA5MC4yMTUxIDMyNi42NTMgOTIuODk1OEMzMjUuNzggOTIuOTkyOSAzMjMuNDEgOTIuNjIzNCAzMjIuNjAxIDkyLjI5OTVDMzEzLjY1NiA4OC43MTk0IDMxNi40NTIgNzkuOTM5NiAzMjUuMzYgNzkuMTA2M1oiLz48cGF0aCBmaWxsPSIjMTE1MzkyIiBkPSJNMTAwLjE2OCAyMjQuMTA2QzEwMC4yMTIgMjI0LjEwMiAxMDAuMjU2IDIyNC4wOTcgMTAwLjMgMjI0LjA5M0MxMjEuNjQzIDIyMy40OTcgMTI3Ljk1IDI1MC4wNjkgMTA2Ljg4MiAyNTcuMTIyQzEwNS4yMjEgMjU3LjY3OCAxMDMuNzcxIDI1Ny43NTIgMTAyLjA2MiAyNTcuODU1QzEwMi4wMjEgMjU3Ljg2IDEwMS45NzkgMjU3Ljg2NSAxMDEuOTM4IDI1Ny44N0M3Ny40MjkzIDI1OC42NzkgNzQuNTQ5NiAyMjUuODU1IDEwMC4xNjggMjI0LjEwNloiLz48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTEwMC4zMjMgMjM0LjEwOEMxMDUuMzggMjMzLjAzNiAxMTIuNzA2IDIzOC43NzggMTA4Ljc5OCAyNDQuMTMzQzEwNi45MDUgMjQ2LjcyNiAxMDQuNTIyIDI0Ny4zNDkgMTAxLjU3NiAyNDcuODlDOTkuODExNiAyNDguMDk2IDk2LjA3NjYgMjQ3LjA3NSA5NC43NjE1IDI0NS44NDdDODguOTA2IDI0MC4zNzcgOTMuNzU1NSAyMzQuNzAzIDEwMC4zMjMgMjM0LjEwOFoiLz48cGF0aCBmaWxsPSIjODhDNEZFIiBkPSJNNTkuMDcwMiAxNDIuNzAyQzYxLjE0NjYgMTQyLjQ0NCA3OC4yNDYgMTQyLjExMyA3OS4zMDQxIDE0Mi44NTdDNzkuMjk2NSAxNDMuMjEzIDc5LjM4MyAxNDMuNCA3OS4wOTUxIDE0My42NTNDNzcuNzQxNSAxNDQuODQ3IDYyLjI4MDUgMTQ0LjIwMyA1OS4zMjYgMTQ0LjI3OEw1OS4wNzAyIDE0Mi43MDJaIi8+PC9zdmc+" alt="GSI 360" width="54" height="40">
+    </a>
+    <a class="volver" href="https://blog.gsi360.cl">Ver el blog</a>
+  </div>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="contenedor">
+      <div class="hero-grid">
+        <div class="hero-texto">
+          <h1>¿Cómo cuidas los datos de tus pacientes?</h1>
+          <p class="bajada">
+            Estamos investigando cómo los profesionales de la salud y la rehabilitación gestionan sus fichas clínicas,
+            seguimientos y datos sensibles frente a la nueva normativa de protección de datos personales.
+          </p>
+          <a class="boton" href="https://docs.google.com/forms/d/e/1FAIpQLSfKLvSetpdurugYSfYT5NTFrj6O1OjMSUaq5FbAfMYSq3rM7Q/viewform?utm_source=blog&amp;utm_medium=web&amp;utm_campaign=encuesta-datos-salud" target="_blank" rel="noopener">
+            Responder la encuesta
+          </a>
+          <span class="nota-boton">Toma 3 minutos y es 100% anónima.</span>
+        </div>
+        <div class="hero-imagen">
+          <svg class="ilustracion" viewBox="0 0 480 440" role="img" aria-label="Profesional de la salud y paciente alrededor de una ficha clínica digital protegida" xmlns="http://www.w3.org/2000/svg">
+          <!-- anillo (guiño al logo) -->
+          <circle cx="240" cy="220" r="190" fill="none" stroke="#88C4FE" stroke-width="22" stroke-dasharray="1030 164" stroke-linecap="round" transform="rotate(-70 240 220)"/>
+          <circle cx="382" cy="82" r="17" fill="#fff" stroke="#115392" stroke-width="9"/>
+          <circle cx="96" cy="372" r="17" fill="#fff" stroke="#115392" stroke-width="9"/>
+
+          <!-- profesional (izquierda) -->
+          <circle cx="104" cy="250" r="27" fill="#115392" stroke="#fff" stroke-width="5"/>
+          <path d="M52 372 C52 306 156 306 156 372 Z" fill="#115392" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M92 312 v22 a12 12 0 0 0 24 0 v-22" fill="none" stroke="#88C4FE" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- paciente (derecha) -->
+          <circle cx="376" cy="250" r="27" fill="#88C4FE" stroke="#fff" stroke-width="5"/>
+          <path d="M324 372 C324 306 428 306 428 372 Z" fill="#88C4FE" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+
+          <!-- tablet con ficha clínica -->
+          <rect x="150" y="96" width="180" height="252" rx="20" fill="#115392"/>
+          <rect x="162" y="114" width="156" height="216" rx="9" fill="#fff"/>
+          <rect x="174" y="128" width="132" height="34" rx="8" fill="#eef6ff"/>
+          <circle cx="193" cy="145" r="10" fill="#88C4FE"/>
+          <rect x="210" y="138" width="68" height="7" rx="3.5" fill="#115392"/>
+          <rect x="210" y="150" width="44" height="6" rx="3" fill="#88C4FE"/>
+          <rect x="174" y="176" width="132" height="8" rx="4" fill="#d6e6f7"/>
+          <rect x="174" y="194" width="104" height="8" rx="4" fill="#d6e6f7"/>
+          <rect x="174" y="212" width="120" height="8" rx="4" fill="#d6e6f7"/>
+          <path d="M176 242 l7 7 l13 -14" fill="none" stroke="#115392" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="206" y="239" width="86" height="8" rx="4" fill="#d6e6f7"/>
+          <path d="M176 266 l7 7 l13 -14" fill="none" stroke="#115392" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="206" y="263" width="70" height="8" rx="4" fill="#d6e6f7"/>
+
+          <!-- escudo con candado -->
+          <path d="M262 262 L304 277 V309 C304 336 286 354 262 364 C238 354 220 336 220 309 V277 Z" fill="#88C4FE" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="248" y="307" width="28" height="22" rx="5" fill="#115392"/>
+          <path d="M254 307 v-8 a8 8 0 0 1 16 0 v8" fill="none" stroke="#115392" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="contenedor">
+    <h2>Por qué hacemos este estudio</h2>
+    <p>
+      La Ley 20.584 regula los derechos y deberes de las personas en su atención de salud, incluida la ficha clínica.
+      La Ley 21.719 actualiza la protección de datos personales en Chile, y los datos de salud están entre los más sensibles.
+    </p>
+    <p>
+      Mucho de lo que se conversa sobre estos temas parte desde las grandes clínicas. Nos interesa saber qué pasa en la práctica
+      de quienes atienden en consulta propia, a domicilio o en centros deportivos, donde cada profesional resuelve
+      sus registros por su cuenta.
+    </p>
+
+    <h2>A quién le hablamos</h2>
+    <p>
+      A profesionales con atención directa a pacientes: kinesiología y fisioterapia, medicina, psicología, terapia ocupacional,
+      nutrición, fonoaudiología, enfermería, odontología y otras áreas afines. Si trabajas solo como contratado en una clínica u hospital
+      donde la institución te entrega el sistema, también puedes responder y contarnos cómo es tu caso.
+    </p>
+
+    <h2>Personas, procesos y tecnología</h2>
+    <p>
+      En GSI 360 creemos que un buen registro clínico no depende solo de una herramienta. Necesita
+      tres cosas trabajando juntas:
+    </p>
+    <div class="tres">
+      <div class="tarjeta"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="24" cy="22" r="9" fill="#115392"/><path d="M8 52 C8 38 40 38 40 52 Z" fill="#115392"/><circle cx="44" cy="26" r="7" fill="#88C4FE"/><path d="M33 52 C33 41 58 41 58 52 Z" fill="#88C4FE"/></svg><strong>Personas</strong><span>Profesionales y pacientes que confían en cómo se cuida su información.</span></div>
+      <div class="tarjeta"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M16 18 H34 a10 10 0 0 1 10 10 V36" fill="none" stroke="#88C4FE" stroke-width="5" stroke-linecap="round"/><path d="M44 36 V42 a8 8 0 0 1 -8 8 H22" fill="none" stroke="#88C4FE" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="18" r="8" fill="#115392"/><circle cx="46" cy="30" r="7" fill="#115392"/><circle cx="18" cy="50" r="8" fill="#115392"/></svg><strong>Procesos</strong><span>Una forma ordenada y simple de registrar, consultar y resguardar cada atención.</span></div>
+      <div class="tarjeta"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="10" y="12" width="44" height="32" rx="5" fill="#115392"/><rect x="15" y="17" width="34" height="22" rx="2" fill="#fff"/><path d="M6 50 H58" stroke="#88C4FE" stroke-width="5" stroke-linecap="round"/><path d="M32 20 L42 24 V30 C42 35 37 38 32 40 C27 38 22 35 22 30 V24 Z" fill="#88C4FE"/></svg><strong>Tecnología</strong><span>Apoyo tecnológico que ordena el registro sin sumar carga.</span></div>
+    </div>
+
+    <h2>Qué vas a encontrar en este espacio</h2>
+    <p>Iremos publicando aquí información práctica y en lenguaje claro sobre este tema, por ejemplo:</p>
+    <ul>
+      <li>Qué cambia para las fichas clínicas y los seguimientos.</li>
+      <li>Buenas prácticas para resguardar datos sensibles en consulta, domicilio y centros deportivos.</li>
+      <li>Los hallazgos de esta encuesta, cuando los publiquemos.</li>
+    </ul>
+  </article>
+
+  <section class="encuesta" id="encuesta">
+    <svg class="anillo" viewBox="0 0 300 300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="150" cy="150" r="120" fill="none" stroke="#88C4FE" stroke-width="18" stroke-dasharray="650 104" stroke-linecap="round" transform="rotate(-60 150 150)"/><circle cx="246" cy="70" r="14" fill="none" stroke="#fff" stroke-width="8"/><circle cx="54" cy="232" r="14" fill="none" stroke="#fff" stroke-width="8"/></svg>
+    <div class="contenedor">
+      <h2>Cuéntanos cómo registras tus atenciones hoy</h2>
+      <p>
+        Son pocas preguntas sobre tu perfil profesional y tu forma de trabajo. No pedimos datos de pacientes
+        y tus respuestas son anónimas y confidenciales.
+      </p>
+      <a class="boton" href="https://docs.google.com/forms/d/e/1FAIpQLSfKLvSetpdurugYSfYT5NTFrj6O1OjMSUaq5FbAfMYSq3rM7Q/viewform?utm_source=blog&amp;utm_medium=web&amp;utm_campaign=encuesta-datos-salud-cierre" target="_blank" rel="noopener">
+        Responder la encuesta
+      </a>
+      <span class="nota-boton">Tiempo estimado: 3 minutos. Muchas gracias por aportar tu experiencia.</span>
+    </div>
+  </section>
+
+  <div class="contenedor">
+    <p class="aviso">
+      Este contenido es informativo y no reemplaza la asesoría jurídica. Para decisiones sobre el cumplimiento normativo en tu consulta,
+      consulta con un abogado especialista.
+    </p>
+  </div>
+</main>
+
+<footer>
+  <div class="contenedor">
+    GSI 360: gestión, sistemas e integración para personas y procesos.
+    <a href="https://www.gsi360.cl">www.gsi360.cl</a>
+  </div>
+</footer>
+
+</body>
+</html>
